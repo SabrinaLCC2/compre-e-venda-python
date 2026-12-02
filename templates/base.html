@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Compre & Venda{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="topo">
+  <div class="container nav">
+    <a class="marca" href="{{ url_for('inicio') }}">Compre <span>&</span> Venda</a>
+    <nav>
+      <a href="{{ url_for('inicio') }}">Início</a>
+      <a href="{{ url_for('vender') }}">Quero vender</a>
+      <a href="{{ url_for('sobre') }}">Sobre</a>
+      <a class="carrinho-link" href="{{ url_for('carrinho') }}">Carrinho</a>
+    </nav>
+  </div>
+</header>
+<main class="container conteudo">
+  {% with mensagens = get_flashed_messages(with_categories=true) %}
+    {% if mensagens %}{% for categoria, mensagem in mensagens %}
+      <div class="alerta {{ categoria }}">{{ mensagem }}</div>
+    {% endfor %}{% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer><div class="container">Compre & Venda · Projeto demonstrativo desenvolvido com Python e Flask</div></footer>
+</body>
+</html>

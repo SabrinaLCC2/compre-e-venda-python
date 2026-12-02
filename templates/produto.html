@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ produto.nome }} | Compre & Venda{% endblock %}
+{% block content %}
+<div class="detalhe-grid">
+  <div class="detalhe-foto">{% if produto.imagem %}<img src="{{ produto.imagem }}" alt="{{ produto.nome }}">{% else %}📦{% endif %}</div>
+  <div class="detalhe-info">
+    <span class="categoria">{{ produto.categoria }}</span><h1>{{ produto.nome }}</h1>
+    <p class="preco-grande">{{ produto.preco|moeda }}</p>
+    <p>{{ produto.descricao or "Sem descrição cadastrada." }}</p>
+    <p><strong>Estoque:</strong> {{ produto.estoque }} unidade(s)</p>
+    <div class="vendedor-box"><strong>Vendedor: {{ produto.vendedor_nome }}</strong><br>{{ produto.vendedor_email }}</div>
+    <form method="post" action="{{ url_for('adicionar_carrinho', produto_id=produto.id) }}"><button class="botao" type="submit">Adicionar ao carrinho</button></form>
+    <a class="link-voltar" href="{{ url_for('inicio') }}">← Voltar aos produtos</a>
+  </div>
+</div>
+{% endblock %}

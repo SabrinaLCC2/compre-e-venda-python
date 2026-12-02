@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Início | Compre & Venda{% endblock %}
+{% block content %}
+<section class="hero">
+  <div><p class="sobretitulo">UM JEITO SIMPLES DE NEGOCIAR</p>
+    <h1>Encontre o que você procura.<br><span>Venda o que você não usa.</span></h1>
+    <p>Um espaço para comprar e anunciar produtos de diferentes categorias.</p>
+    <a class="botao claro" href="{{ url_for('vender') }}">Anunciar produto</a>
+  </div>
+  <div class="hero-emoji">🛍️</div>
+</section>
+<section class="secao-cabecalho">
+  <div><p class="sobretitulo">NOSSO CATÁLOGO</p><h2>Produtos disponíveis</h2></div>
+  <span class="contador">{{ produtos|length }} produto(s)</span>
+</section>
+<form class="filtros" method="get">
+  <input name="q" value="{{ termo }}" placeholder="O que você está procurando?">
+  <select name="categoria">
+    <option value="">Todas as categorias</option>
+    {% for c in categorias %}<option value="{{ c.categoria }}" {% if categoria_atual == c.categoria %}selected{% endif %}>{{ c.categoria }}</option>{% endfor %}
+  </select>
+  <button class="botao" type="submit">Pesquisar</button>
+</form>
+<div class="grade">
+{% for p in produtos %}
+  <article class="produto-card">
+    <a href="{{ url_for('detalhe', produto_id=p.id) }}" class="foto">
+      {% if p.imagem %}<img src="{{ p.imagem }}" alt="{{ p.nome }}" onerror="this.style.display='none'">{% else %}<span>📦</span>{% endif %}
+    </a>
+    <div class="produto-info">
+      <span class="categoria">{{ p.categoria }}</span>
+      <h3><a href="{{ url_for('detalhe', produto_id=p.id) }}">{{ p.nome }}</a></h3>
+      <p class="vendedor">Vendido por {{ p.vendedor_nome }}</p>
+      <div class="preco-linha"><strong>{{ p.preco|moeda }}</strong><span>{{ p.estoque }} em estoque</span></div>
+      <form method="post" action="{{ url_for('adicionar_carrinho', produto_id=p.id) }}"><button class="botao bloco" type="submit">Adicionar ao carrinho</button></form>
+    </div>
+  </article>
+{% else %}
+  <p class="vazio">Nenhum produto encontrado. Experimente outra pesquisa ou anuncie um produto.</p>
+{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Carrinho | Compre & Venda{% endblock %}
+{% block content %}
+<p class="sobretitulo">SUA SACOLA</p><h1>Meu carrinho</h1>
+{% if itens %}
+<div class="carrinho-layout">
+  <div class="lista-carrinho">
+  {% for item in itens %}
+    <div class="item-carrinho">
+      <div class="mini-foto">{% if item.produto.imagem %}<img src="{{ item.produto.imagem }}" alt="">{% else %}📦{% endif %}</div>
+      <div class="item-dados"><strong>{{ item.produto.nome }}</strong><span>Quantidade: {{ item.quantidade }}</span><span>{{ item.produto.preco|moeda }} cada</span></div>
+      <strong>{{ item.subtotal|moeda }}</strong>
+      <form method="post" action="{{ url_for('remover_carrinho', produto_id=item.produto.id) }}"><button class="remover" type="submit">Remover</button></form>
+    </div>
+  {% endfor %}
+  </div>
+  <aside class="resumo">
+    <h3>Resumo do pedido</h3><div class="total"><span>Total</span><strong>{{ total|moeda }}</strong></div>
+    <form method="post" action="{{ url_for('finalizar') }}" class="form-checkout">
+      <label>Seu nome<input name="comprador" required placeholder="Nome completo"></label>
+      <label>Seu e-mail<input type="email" name="email" required placeholder="voce@email.com"></label>
+      <button class="botao bloco" type="submit">Finalizar compra</button>
+    </form>
+    <small>Esta é uma compra demonstrativa. Nenhum pagamento real será realizado.</small>
+  </aside>
+</div>
+{% else %}
+<div class="vazio grande"><span>🛒</span><h2>Seu carrinho está vazio</h2><p>Explore os produtos e adicione seus favoritos.</p><a class="botao" href="{{ url_for('inicio') }}">Ver produtos</a></div>
+{% endif %}
+{% endblock %}

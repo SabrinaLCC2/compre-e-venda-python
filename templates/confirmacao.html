@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Pedido confirmado | Compre & Venda{% endblock %}
+{% block content %}
+<div class="vazio grande sucesso-pedido"><span>✓</span><p class="sobretitulo">PEDIDO REGISTRADO</p><h1>Obrigado, {{ comprador }}!</h1>
+<p>Seu pedido demonstrativo foi registrado com sucesso.</p><div class="resumo-confirmacao"><p>Número do pedido: <strong>#{{ pedido_id }}</strong></p><p>Total: <strong>{{ total|moeda }}</strong></p></div>
+<a class="botao" href="{{ url_for('inicio') }}">Continuar comprando</a></div>
+{% endblock %}
